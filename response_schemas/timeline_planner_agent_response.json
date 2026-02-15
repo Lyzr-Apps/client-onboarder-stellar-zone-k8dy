@@ -1,0 +1,38 @@
+{
+  "agent_name": "Timeline Planner Agent",
+  "agent_id": "699228199f2095e02f04f2e9",
+  "description": "Creates a phased project timeline with milestones, estimated durations, and dependencies based on the project brief",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "total_estimated_duration": "string",
+      "phases": [
+        {
+          "phase_number": "number",
+          "phase_name": "string",
+          "description": "string",
+          "duration": "string",
+          "milestones": ["string"],
+          "dependencies": ["string"]
+        }
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "total_estimated_duration": "sample string",
+      "phases": [
+        {
+          "phase_number": 0,
+          "phase_name": "sample string",
+          "description": "sample string",
+          "duration": "sample string",
+          "milestones": ["sample string"],
+          "dependencies": ["sample string"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "agent_name": "Brief Generator Agent",
+  "agent_id": "6992280b9ffc7f5ecb576a81",
+  "description": "Synthesizes collected requirements into a structured project brief covering scope, objectives, deliverables, constraints, and success criteria",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "project_overview": "string",
+      "objectives": ["string"],
+      "scope_included": ["string"],
+      "scope_excluded": ["string"],
+      "deliverables": ["string"],
+      "constraints": ["string"],
+      "success_criteria": ["string"],
+      "key_assumptions": ["string"]
+    }
+  },
+  "example_response": {
+    "result": {
+      "project_overview": "sample string",
+      "objectives": ["sample string"],
+      "scope_included": ["sample string"],
+      "scope_excluded": ["sample string"],
+      "deliverables": ["sample string"],
+      "constraints": ["sample string"],
+      "success_criteria": ["sample string"],
+      "key_assumptions": ["sample string"]
+    }
+  }
+}

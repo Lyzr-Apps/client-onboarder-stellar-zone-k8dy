@@ -1,0 +1,156 @@
+{
+  "workflow": {
+    "name": "Client Onboarding Assistant",
+    "description": "A multi-agent workflow that conducts client discovery conversations, generates structured project briefs, creates phased timelines, and sends email summaries via Gmail.",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Client Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "onboarding_coordinator",
+        "type": "Agent",
+        "label": "Onboarding Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "69922833cfecfd518fb693e2",
+        "agent_name": "Onboarding Coordinator",
+        "agent_type": "manager",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "managed_agents": [
+          "6992280b9ffc7f5ecb576a81",
+          "699228199f2095e02f04f2e9"
+        ]
+      },
+      {
+        "id": "brief_generator",
+        "type": "Agent",
+        "label": "Brief Generator Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6992280b9ffc7f5ecb576a81",
+        "agent_name": "Brief Generator Agent",
+        "agent_type": "sub-agent",
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "id": "timeline_planner",
+        "type": "Agent",
+        "label": "Timeline Planner Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699228199f2095e02f04f2e9",
+        "agent_name": "Timeline Planner Agent",
+        "agent_type": "sub-agent",
+        "provider": "google",
+        "model": "gemini-2.5-pro"
+      },
+      {
+        "id": "email_summary",
+        "type": "Agent",
+        "label": "Email Summary Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6992284c27a60e649ff9e6d4",
+        "agent_name": "Email Summary Agent",
+        "agent_type": "independent",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "tools": [
+          {
+            "tool_name": "gmail",
+            "tool_source": "composio",
+            "action_names": ["GMAIL_SEND_EMAIL"]
+          }
+        ]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "onboarding_coordinator" },
+      { "source": "onboarding_coordinator", "target": "brief_generator" },
+      { "source": "onboarding_coordinator", "target": "timeline_planner" },
+      { "source": "onboarding_coordinator", "target": "email_summary" },
+      { "source": "brief_generator", "target": "output_node" },
+      { "source": "timeline_planner", "target": "output_node" },
+      { "source": "email_summary", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6992280b9ffc7f5ecb576a81",
+      "name": "Brief Generator Agent",
+      "type": "sub-agent",
+      "node_id": "brief_generator",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "tools": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "agent_id": "699228199f2095e02f04f2e9",
+      "name": "Timeline Planner Agent",
+      "type": "sub-agent",
+      "node_id": "timeline_planner",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "agent_id": "69922833cfecfd518fb693e2",
+      "name": "Onboarding Coordinator",
+      "type": "manager",
+      "node_id": "onboarding_coordinator",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "tools": [],
+      "managed_agents": [
+        "6992280b9ffc7f5ecb576a81",
+        "699228199f2095e02f04f2e9"
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "agent_id": "6992284c27a60e649ff9e6d4",
+      "name": "Email Summary Agent",
+      "type": "independent",
+      "node_id": "email_summary",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "persist_auth": true
+        }
+      ],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  ]
+}

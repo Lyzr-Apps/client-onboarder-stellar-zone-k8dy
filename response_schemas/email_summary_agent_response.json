@@ -1,0 +1,24 @@
+{
+  "agent_name": "Email Summary Agent",
+  "agent_id": "6992284c27a60e649ff9e6d4",
+  "description": "Sends the finalized project brief and timeline as a formatted email summary to the freelancer/agency owner via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "email_sent": "boolean",
+      "recipient": "string",
+      "subject": "string",
+      "summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "email_sent": false,
+      "recipient": "sample string",
+      "subject": "sample string",
+      "summary": "sample string"
+    }
+  }
+}
